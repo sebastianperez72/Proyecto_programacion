@@ -22,6 +22,8 @@ add_executable(Feature_1
         include/utec/nn/neural_network.h
         include/utec/nn/nn_graph.h
         src/feature4_solution.cpp
+        include/maze.h
+        include/maze.cpp
 )
 
 target_include_directories(Feature_1 PRIVATE include)
