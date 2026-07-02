@@ -1,29 +1,20 @@
-cmake_minimum_required(VERSION 3.28)
-project(Feature_1)
+cmake_minimum_required(VERSION 3.20)
+project(Feature_1 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS
+        src/*.cpp
+        src/*.cc
+        src/*.cxx)
 
 add_executable(Feature_1
         main.cpp
-        src/shape.cpp
-        src/tensor_backend.cpp
-        src/tensor_backend.cpp
-        include/utec/algebra/tensor_backend.h
-        include/utec/algebra/tensor_ops.h
-        include/utec/nn/nn_ops.h
-        include/utec/nn/nn_interfaces.h
-        include/utec/nn/nn_activation.h
-        include/utec/nn/nn_loss.h
-        include/utec/nn/nn_dense.h
-        include/utec/nn/nn_convolution.h
-        include/utec/nn/nn_pooling.h
-        include/utec/nn/nn_flatten.h
-        include/utec/nn/nn_optimizer.h
-        include/utec/nn/neural_network.h
-        include/utec/nn/nn_graph.h
-        src/feature4_solution.cpp
-        include/maze.h
         include/maze.cpp
-)
+        ${PROJECT_SOURCES})
 
-target_include_directories(Feature_1 PRIVATE include)
+target_include_directories(Feature_1 PRIVATE
+        include
+        external/eigen)
